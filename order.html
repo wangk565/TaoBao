@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的订单 - 淘宝商城</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <div class="container">
+                <div class="header-nav">
+                    <a href="index.html" class="logo">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span>淘宝商城</span>
+                    </a>
+                    <div class="search-box">
+                        <input type="text" id="search-input" placeholder="搜索商品" class="search-input">
+                        <button id="search-btn" class="search-btn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    <div class="user-actions">
+                        <a href="login.html" class="action-item" id="login-link">
+                            <i class="fas fa-user"></i>
+                            <span>登录</span>
+                        </a>
+                        <a href="register.html" class="action-item">
+                            <i class="fas fa-user-plus"></i>
+                            <span>注册</span>
+                        </a>
+                        <a href="cart.html" class="action-item">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span>购物车</span>
+                            <span class="cart-count" id="cart-count">0</span>
+                        </a>
+                        <a href="order.html" class="action-item">
+                            <i class="fas fa-receipt"></i>
+                            <span>订单</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <h1>我的订单</h1>
+            <div class="order-tabs">
+                <button class="tab-btn active" data-status="all">全部</button>
+                <button class="tab-btn" data-status="待付款">待付款</button>
+                <button class="tab-btn" data-status="待发货">待发货</button>
+                <button class="tab-btn" data-status="待收货">待收货</button>
+                <button class="tab-btn" data-status="已完成">已完成</button>
+            </div>
+            <div class="orders-container" id="orders-container">
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>购物指南</h3>
+                    <ul>
+                        <li><a href="#">新手上路</a></li>
+                        <li><a href="#">售后规则</a></li>
+                        <li><a href="#">消费者保障</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>商家服务</h3>
+                    <ul>
+                        <li><a href="#">商家入驻</a></li>
+                        <li><a href="#">商家中心</a></li>
+                        <li><a href="#">运营服务</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>手机淘宝</h3>
+                    <ul>
+                        <li><a href="#">扫码下载</a></li>
+                        <li><a href="#">手机版</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>客户服务</h3>
+                    <ul>
+                        <li><a href="#">联系我们</a></li>
+                        <li><a href="#">意见反馈</a></li>
+                        <li><a href="#">帮助中心</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 淘宝商城 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="scripts/main.js"></script>
+    <script>
+        let currentStatus = 'all';
+
+        async function loadOrders() {
+            const ordersContainer = document.getElementById('orders-container');
+            
+            try {
+                const statusParam = currentStatus === 'all' ? '' : currentStatus;
+                const orders = await api.getOrders(statusParam);
+                
+                if (orders.length === 0) {
+                    ordersContainer.innerHTML = `
+                        <div style="text-align: center; padding: 50px; color: #999;">
+                            <i class="fas fa-file-alt" style="font-size: 48px; margin-bottom: 20px;"></i>
+                            <p>暂无订单</p>
+                            <a href="index.html" class="btn btn-primary" style="margin-top: 20px;">去购物</a>
+                        </div>
+                    `;
+                    return;
+                }
+
+                ordersContainer.innerHTML = orders.map(order => `
+                    <div class="order-item">
+                        <div class="order-header">
+                            <div class="order-info">
+                                <span class="order-no">订单号：${order.orderNumber}</span>
+                                <span class="order-time">${new Date(order.createdAt).toLocaleString()}</span>
+                            </div>
+                            <span class="order-status ${order.status}">${order.status}</span>
+                        </div>
+                        <div class="order-items">
+                            ${order.items.map(item => `
+                                <div class="order-product">
+                                    <img src="${item.image}" alt="${item.title}" class="product-image">
+                                    <div class="product-info">
+                                        <div class="product-title">${item.title}</div>
+                                        <div class="product-price">¥${item.price} x ${item.quantity}</div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div class="order-footer">
+                            <div class="order-total">
+                                共${order.items.length}件商品，合计：<span>¥${order.totalAmount.toFixed(2)}</span>
+                            </div>
+                            <div class="order-actions">
+                                ${getOrderActions(order)}
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('加载订单失败:', error);
+                ordersContainer.innerHTML = `
+                    <div style="text-align: center; padding: 50px; color: #999;">
+                        <p>加载订单失败，请稍后重试</p>
+                    </div>
+                `;
+            }
+        }
+
+        function getOrderActions(order) {
+            switch(order.status) {
+                case '待付款':
+                    return `
+                        <button class="btn btn-primary" onclick="payOrder(${order._id})">立即付款</button>
+                        <button class="btn btn-secondary" onclick="cancelOrder(${order._id})">取消订单</button>
+                    `;
+                case '待发货':
+                    return `
+                        <button class="btn btn-secondary" onclick="remindDelivery(${order._id})">提醒发货</button>
+                    `;
+                case '待收货':
+                    return `
+                        <button class="btn btn-primary" onclick="confirmReceipt(${order._id})">确认收货</button>
+                        <button class="btn btn-secondary" onclick="viewLogistics(${order._id})">查看物流</button>
+                    `;
+                case '已完成':
+                    return `
+                        <button class="btn btn-secondary" onclick="buyAgain(${order._id})">再次购买</button>
+                        <button class="btn btn-secondary" onclick="reviewOrder(${order._id})">评价</button>
+                    `;
+                default:
+                    return '';
+            }
+        }
+
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                currentStatus = this.dataset.status;
+                loadOrders();
+            });
+        });
+
+        async function payOrder(orderId) {
+            try {
+                const response = await api.updateOrderStatus(orderId, '待发货');
+                alert('付款成功！');
+                loadOrders();
+            } catch (error) {
+                console.error('付款失败:', error);
+                alert('付款失败，请稍后重试');
+            }
+        }
+
+        async function cancelOrder(orderId) {
+            if (confirm('确定要取消订单吗？')) {
+                try {
+                    const response = await api.updateOrderStatus(orderId, '已取消');
+                    alert('订单已取消！');
+                    loadOrders();
+                } catch (error) {
+                    console.error('取消订单失败:', error);
+                    alert('取消订单失败，请稍后重试');
+                }
+            }
+        }
+
+        async function remindDelivery(orderId) {
+            alert('已提醒商家发货！');
+        }
+
+        async function confirmReceipt(orderId) {
+            if (confirm('确认已收到商品吗？')) {
+                try {
+                    const response = await api.updateOrderStatus(orderId, '已完成');
+                    alert('确认收货成功！');
+                    loadOrders();
+                } catch (error) {
+                    console.error('确认收货失败:', error);
+                    alert('确认收货失败，请稍后重试');
+                }
+            }
+        }
+
+        function viewLogistics(orderId) {
+            alert('物流信息：运输中，请耐心等待');
+        }
+
+        async function buyAgain(orderId) {
+            try {
+                const order = await api.getOrderById(orderId);
+                for (const item of order.items) {
+                    await api.addToCart(item.productId, item.quantity);
+                }
+                alert('已将商品添加到购物车！');
+                window.location.href = 'cart.html';
+            } catch (error) {
+                console.error('再次购买失败:', error);
+                alert('再次购买失败，请稍后重试');
+            }
+        }
+
+        function reviewOrder(orderId) {
+            alert('评价功能开发中');
+        }
+
+        window.onload = function() {
+            loadOrders();
+            const app = new TaoBaoApp();
+        };
+    </script>
+</body>
+</html>

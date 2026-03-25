@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>淘宝商城 - 网购首选平台</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <div class="container">
+                <div class="header-nav">
+                    <a href="#" class="logo">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span>淘宝商城</span>
+                    </a>
+                    <div class="search-box">
+                        <input type="text" id="search-input" placeholder="搜索商品" class="search-input">
+                        <button id="search-btn" class="search-btn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    <div class="user-actions">
+                        <a href="login.html" class="action-item" id="login-link">
+                            <i class="fas fa-user"></i>
+                            <span>登录</span>
+                        </a>
+                        <a href="register.html" class="action-item">
+                            <i class="fas fa-user-plus"></i>
+                            <span>注册</span>
+                        </a>
+                        <a href="cart.html" class="action-item">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span>购物车</span>
+                            <span class="cart-count" id="cart-count">0</span>
+                        </a>
+                        <a href="order.html" class="action-item">
+                            <i class="fas fa-receipt"></i>
+                            <span>订单</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <nav class="main-nav">
+            <div class="container">
+                <div class="category-menu">
+                    <a href="#" class="category-title">
+                        <i class="fas fa-th-list"></i>
+                        <span>商品分类</span>
+                    </a>
+                    <div class="category-dropdown">
+                        <a href="#" class="category-item" data-category="electronics">数码电器</a>
+                        <a href="#" class="category-item" data-category="clothing">服装鞋包</a>
+                        <a href="#" class="category-item" data-category="beauty">美妆护肤</a>
+                        <a href="#" class="category-item" data-category="food">食品生鲜</a>
+                        <a href="#" class="category-item" data-category="home">家居家装</a>
+                        <a href="#" class="category-item" data-category="sports">运动户外</a>
+                        <a href="#" class="category-item" data-category="books">图书音像</a>
+                        <a href="#" class="category-item" data-category="toys">玩具乐器</a>
+                    </div>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#" class="nav-link">首页</a></li>
+                    <li><a href="#" class="nav-link">超市</a></li>
+                    <li><a href="#" class="nav-link">天猫</a></li>
+                    <li><a href="#" class="nav-link">生鲜</a></li>
+                    <li><a href="#" class="nav-link">全球购</a></li>
+                    <li><a href="#" class="nav-link">闪购</a></li>
+                    <li><a href="#" class="nav-link">拍卖</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="banner">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=e-commerce%20shopping%20banner%20with%20discount%20promotion&image_size=landscape_16_9" alt="促销活动">
+            </div>
+
+            <section class="hot-categories">
+                <h2>热门分类</h2>
+                <div class="category-grid">
+                    <div class="category-card" data-category="electronics">
+                        <i class="fas fa-mobile-alt"></i>
+                        <span>数码电器</span>
+                    </div>
+                    <div class="category-card" data-category="clothing">
+                        <i class="fas fa-tshirt"></i>
+                        <span>服装鞋包</span>
+                    </div>
+                    <div class="category-card" data-category="beauty">
+                        <i class="fas fa-palette"></i>
+                        <span>美妆护肤</span>
+                    </div>
+                    <div class="category-card" data-category="food">
+                        <i class="fas fa-hamburger"></i>
+                        <span>食品生鲜</span>
+                    </div>
+                    <div class="category-card" data-category="home">
+                        <i class="fas fa-home"></i>
+                        <span>家居家装</span>
+                    </div>
+                    <div class="category-card" data-category="sports">
+                        <i class="fas fa-running"></i>
+                        <span>运动户外</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="featured-products">
+                <h2>推荐商品</h2>
+                <div class="product-grid" id="product-grid">
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>购物指南</h3>
+                    <ul>
+                        <li><a href="#">新手上路</a></li>
+                        <li><a href="#">售后规则</a></li>
+                        <li><a href="#">消费者保障</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>商家服务</h3>
+                    <ul>
+                        <li><a href="#">商家入驻</a></li>
+                        <li><a href="#">商家中心</a></li>
+                        <li><a href="#">运营服务</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>手机淘宝</h3>
+                    <ul>
+                        <li><a href="#">扫码下载</a></li>
+                        <li><a href="#">手机版</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>客户服务</h3>
+                    <ul>
+                        <li><a href="#">联系我们</a></li>
+                        <li><a href="#">意见反馈</a></li>
+                        <li><a href="#">帮助中心</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 淘宝商城 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="scripts/main.js"></script>
+</body>
+</html>

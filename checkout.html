@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>结算页面 - 淘宝商城</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <div class="container">
+                <div class="header-nav">
+                    <a href="index.html" class="logo">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span>淘宝商城</span>
+                    </a>
+                    <div class="search-box">
+                        <input type="text" id="search-input" placeholder="搜索商品" class="search-input">
+                        <button id="search-btn" class="search-btn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    <div class="user-actions">
+                        <a href="login.html" class="action-item" id="login-link">
+                            <i class="fas fa-user"></i>
+                            <span>登录</span>
+                        </a>
+                        <a href="register.html" class="action-item">
+                            <i class="fas fa-user-plus"></i>
+                            <span>注册</span>
+                        </a>
+                        <a href="cart.html" class="action-item">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span>购物车</span>
+                            <span class="cart-count" id="cart-count">0</span>
+                        </a>
+                        <a href="order.html" class="action-item">
+                            <i class="fas fa-receipt"></i>
+                            <span>订单</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <h1>确认订单</h1>
+            <div class="checkout-container">
+                <div class="checkout-section">
+                    <h2>收货地址</h2>
+                    <div class="address-form">
+                        <div class="form-group">
+                            <label class="form-label" for="recipient">收货人</label>
+                            <input type="text" id="recipient" class="form-input" placeholder="请输入收货人姓名">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="phone">手机号码</label>
+                            <input type="tel" id="phone" class="form-input" placeholder="请输入手机号码">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="address">详细地址</label>
+                            <textarea id="address" class="form-input" rows="3" placeholder="请输入详细地址"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checkout-section">
+                    <h2>商品清单</h2>
+                    <div class="cart-container">
+                        <div class="cart-header">
+                            <div>商品信息</div>
+                            <div>单价</div>
+                            <div>数量</div>
+                            <div>小计</div>
+                        </div>
+                        <div id="checkout-items">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checkout-section">
+                    <h2>支付方式</h2>
+                    <div class="payment-methods">
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="alipay" checked>
+                            <span><i class="fab fa-alipay"></i> 支付宝</span>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="wechat">
+                            <span><i class="fab fa-weixin"></i> 微信支付</span>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="card">
+                            <span><i class="fas fa-credit-card"></i> 银行卡</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="checkout-summary">
+                    <div class="summary-item">
+                        <span>商品总价：</span>
+                        <span id="subtotal">¥0.00</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>运费：</span>
+                        <span>¥0.00</span>
+                    </div>
+                    <div class="summary-item total">
+                        <span>应付金额：</span>
+                        <span id="total-amount">¥0.00</span>
+                    </div>
+                    <button class="btn btn-primary" id="place-order-btn">提交订单</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>购物指南</h3>
+                    <ul>
+                        <li><a href="#">新手上路</a></li>
+                        <li><a href="#">售后规则</a></li>
+                        <li><a href="#">消费者保障</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>商家服务</h3>
+                    <ul>
+                        <li><a href="#">商家入驻</a></li>
+                        <li><a href="#">商家中心</a></li>
+                        <li><a href="#">运营服务</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>手机淘宝</h3>
+                    <ul>
+                        <li><a href="#">扫码下载</a></li>
+                        <li><a href="#">手机版</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>客户服务</h3>
+                    <ul>
+                        <li><a href="#">联系我们</a></li>
+                        <li><a href="#">意见反馈</a></li>
+                        <li><a href="#">帮助中心</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 淘宝商城 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="scripts/main.js"></script>
+    <script>
+        function loadCheckoutItems() {
+            const cartData = JSON.parse(localStorage.getItem('checkout_cart') || '{}');
+            const checkoutItems = document.getElementById('checkout-items');
+            
+            if (!cartData.items || cartData.items.length === 0) {
+                window.location.href = 'cart.html';
+                return;
+            }
+
+            checkoutItems.innerHTML = cartData.items.map(item => `
+                <div class="cart-item">
+                    <div style="display: flex; align-items: center;">
+                        <img src="${item.image}" alt="${item.title}" class="cart-item-image">
+                        <div class="cart-item-info">
+                            <div class="cart-item-title">${item.title}</div>
+                        </div>
+                    </div>
+                    <div class="cart-item-price">¥${item.price}</div>
+                    <div>${item.quantity}</div>
+                    <div>¥${(item.price * item.quantity).toFixed(2)}</div>
+                </div>
+            `).join('');
+
+            updateSummary(cartData);
+        }
+
+        function updateSummary(cartData) {
+            const subtotal = cartData.total || cartData.items.reduce((total, item) => total + (item.price * item.quantity), 0);
+            document.getElementById('subtotal').textContent = `¥${subtotal.toFixed(2)}`;
+            document.getElementById('total-amount').textContent = `¥${subtotal.toFixed(2)}`;
+        }
+
+        async function placeOrder() {
+            const recipient = document.getElementById('recipient').value;
+            const phone = document.getElementById('phone').value;
+            const address = document.getElementById('address').value;
+            
+            if (!recipient || !phone || !address) {
+                alert('请填写完整的收货信息！');
+                return;
+            }
+
+            try {
+                const response = await api.createOrder({
+                    address: address,
+                    phone: phone
+                });
+                
+                alert('订单提交成功！');
+                localStorage.removeItem('checkout_cart');
+                window.location.href = 'order.html';
+            } catch (error) {
+                console.error('创建订单失败:', error);
+                alert('创建订单失败，请稍后重试');
+            }
+        }
+
+        document.getElementById('place-order-btn').addEventListener('click', placeOrder);
+
+        window.onload = function() {
+            loadCheckoutItems();
+            const app = new TaoBaoApp();
+        };
+    </script>
+</body>
+</html>

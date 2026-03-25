@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商品详情 - 淘宝商城</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <div class="container">
+                <div class="header-nav">
+                    <a href="index.html" class="logo">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span>淘宝商城</span>
+                    </a>
+                    <div class="search-box">
+                        <input type="text" id="search-input" placeholder="搜索商品" class="search-input">
+                        <button id="search-btn" class="search-btn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    <div class="user-actions">
+                        <a href="login.html" class="action-item" id="login-link">
+                            <i class="fas fa-user"></i>
+                            <span>登录</span>
+                        </a>
+                        <a href="register.html" class="action-item">
+                            <i class="fas fa-user-plus"></i>
+                            <span>注册</span>
+                        </a>
+                        <a href="cart.html" class="action-item">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span>购物车</span>
+                            <span class="cart-count" id="cart-count">0</span>
+                        </a>
+                        <a href="order.html" class="action-item">
+                            <i class="fas fa-receipt"></i>
+                            <span>订单</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <nav class="main-nav">
+            <div class="container">
+                <div class="category-menu">
+                    <a href="index.html" class="category-title">
+                        <i class="fas fa-th-list"></i>
+                        <span>商品分类</span>
+                    </a>
+                    <div class="category-dropdown">
+                        <a href="index.html?category=electronics" class="category-item" data-category="electronics">数码电器</a>
+                        <a href="index.html?category=clothing" class="category-item" data-category="clothing">服装鞋包</a>
+                        <a href="index.html?category=beauty" class="category-item" data-category="beauty">美妆护肤</a>
+                        <a href="index.html?category=food" class="category-item" data-category="food">食品生鲜</a>
+                        <a href="index.html?category=home" class="category-item" data-category="home">家居家装</a>
+                        <a href="index.html?category=sports" class="category-item" data-category="sports">运动户外</a>
+                        <a href="index.html?category=books" class="category-item" data-category="books">图书音像</a>
+                        <a href="index.html?category=toys" class="category-item" data-category="toys">玩具乐器</a>
+                    </div>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link">首页</a></li>
+                    <li><a href="#" class="nav-link">超市</a></li>
+                    <li><a href="#" class="nav-link">天猫</a></li>
+                    <li><a href="#" class="nav-link">生鲜</a></li>
+                    <li><a href="#" class="nav-link">全球购</a></li>
+                    <li><a href="#" class="nav-link">闪购</a></li>
+                    <li><a href="#" class="nav-link">拍卖</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="product-detail" id="product-detail">
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>购物指南</h3>
+                    <ul>
+                        <li><a href="#">新手上路</a></li>
+                        <li><a href="#">售后规则</a></li>
+                        <li><a href="#">消费者保障</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>商家服务</h3>
+                    <ul>
+                        <li><a href="#">商家入驻</a></li>
+                        <li><a href="#">商家中心</a></li>
+                        <li><a href="#">运营服务</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>手机淘宝</h3>
+                    <ul>
+                        <li><a href="#">扫码下载</a></li>
+                        <li><a href="#">手机版</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>客户服务</h3>
+                    <ul>
+                        <li><a href="#">联系我们</a></li>
+                        <li><a href="#">意见反馈</a></li>
+                        <li><a href="#">帮助中心</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 淘宝商城 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="data/products.js"></script>
+    <script src="scripts/main.js"></script>
+    <script>
+        function loadProductDetail() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = parseInt(urlParams.get('id'));
+            
+            const product = products.find(p => p.id === productId);
+            if (!product) {
+                document.getElementById('product-detail').innerHTML = '<h2>商品不存在</h2>';
+                return;
+            }
+
+            const productDetail = document.getElementById('product-detail');
+            productDetail.innerHTML = `
+                <div class="product-detail-content">
+                    <div>
+                        <img src="${product.image}" alt="${product.title}" class="product-detail-image">
+                    </div>
+                    <div class="product-detail-info">
+                        <h1>${product.title}</h1>
+                        <div class="product-detail-price">¥${product.price}</div>
+                        <div class="product-detail-sales">已售 ${product.sales} 件</div>
+                        <div class="product-detail-description">${product.description}</div>
+                        <div class="product-detail-actions">
+                            <button class="btn btn-secondary" onclick="app.addToCart(${product.id})">加入购物车</button>
+                            <button class="btn btn-primary" onclick="buyNow(${product.id})">立即购买</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-reviews">
+                    <h2>用户评价</h2>
+                    <div class="reviews-list">
+                        ${generateReviews(product.id)}
+                    </div>
+                </div>
+            `;
+        }
+
+        function generateReviews(productId) {
+            const reviews = [
+                { username: '用户123', rating: 5, content: '商品质量很好，物流很快，非常满意！', date: '2024-01-15' },
+                { username: '快乐购物', rating: 4, content: '整体不错，包装很精美，值得购买。', date: '2024-01-10' },
+                { username: '购物达人', rating: 5, content: '正品保障，服务态度很好，下次还会再来！', date: '2024-01-05' }
+            ];
+
+            return reviews.map(review => `
+                <div class="review-item">
+                    <div class="review-header">
+                        <span class="review-username">${review.username}</span>
+                        <span class="review-rating">
+                            ${generateStars(review.rating)}
+                        </span>
+                        <span class="review-date">${review.date}</span>
+                    </div>
+                    <div class="review-content">${review.content}</div>
+                </div>
+            `).join('');
+        }
+
+        function generateStars(rating) {
+            let stars = '';
+            for (let i = 0; i < 5; i++) {
+                if (i < rating) {
+                    stars += '<i class="fas fa-star" style="color: #ff4400;"></i>';
+                } else {
+                    stars += '<i class="far fa-star" style="color: #ccc;"></i>';
+                }
+            }
+            return stars;
+        }
+
+        function buyNow(productId) {
+            app.addToCart(productId);
+            window.location.href = 'cart.html';
+        }
+
+        window.onload = function() {
+            loadProductDetail();
+            const app = new TaoBaoApp();
+        };
+    </script>
+</body>
+</html>
