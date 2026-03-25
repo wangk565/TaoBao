@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>按钮样式统一测试 - 淘宝商城</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .test-section {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .test-section h2 {
+            margin-bottom: 20px;
+            color: #333;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        
+        .button-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .button-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            align-items: center;
+        }
+        
+        .button-item label {
+            font-size: 12px;
+            color: #666;
+            text-align: center;
+        }
+        
+        .button-demo {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            margin: 10px 0;
+        }
+        
+        .status-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <div class="container">
+                <div class="header-nav">
+                    <a href="index.html" class="logo">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span>淘宝商城</span>
+                    </a>
+                    <div class="search-box">
+                        <input type="text" id="search-input" placeholder="搜索商品" class="search-input">
+                        <button id="search-btn" class="search-btn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    <div class="user-actions">
+                        <a href="login.html" class="action-item" id="login-link">
+                            <i class="fas fa-user"></i>
+                            <span>登录</span>
+                        </a>
+                        <a href="register.html" class="action-item">
+                            <i class="fas fa-user-plus"></i>
+                            <span>注册</span>
+                        </a>
+                        <a href="cart.html" class="action-item">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span>购物车</span>
+                            <span class="cart-count" id="cart-count">0</span>
+                        </a>
+                        <a href="order.html" class="action-item">
+                            <i class="fas fa-receipt"></i>
+                            <span>订单</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="test-container">
+            <h1 style="text-align: center; margin-bottom: 30px;">按钮样式统一测试</h1>
+            
+            <!-- 基础按钮测试 -->
+            <div class="test-section">
+                <h2>1. 基础按钮样式</h2>
+                <div class="button-grid">
+                    <div class="button-item">
+                        <button class="btn btn-primary">主要按钮</button>
+                        <label>btn btn-primary</label>
+                    </div>
+                    <div class="button-item">
+                        <button class="btn btn-secondary">次要按钮</button>
+                        <label>btn btn-secondary</label>
+                    </div>
+                    <div class="button-item">
+                        <button class="btn btn-primary" disabled>禁用按钮</button>
+                        <label>disabled</label>
+                    </div>
+                    <div class="button-item">
+                        <button class="btn btn-secondary" disabled>禁用次要按钮</button>
+                        <label>disabled secondary</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 登录注册按钮测试 -->
+            <div class="test-section">
+                <h2>2. 登录注册按钮</h2>
+                <div class="button-demo">
+                    <button class="btn-full">登录</button>
+                    <button class="btn-full">注册</button>
+                </div>
+            </div>
+            
+            <!-- 搜索按钮测试 -->
+            <div class="test-section">
+                <h2>3. 搜索按钮</h2>
+                <div class="button-demo">
+                    <div style="position: relative; width: 300px;">
+                        <input type="text" placeholder="搜索商品" style="width: 100%; padding: 10px 40px 10px 15px; border-radius: 20px; border: 1px solid #ddd;">
+                        <button class="search-btn" style="position: absolute; right: 5px; top: 50%; transform: translateY(-50%);">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 购物车按钮测试 -->
+            <div class="test-section">
+                <h2>4. 购物车数量按钮</h2>
+                <div class="button-demo">
+                    <button class="quantity-btn">-</button>
+                    <span style="padding: 0 10px;">1</span>
+                    <button class="quantity-btn">+</button>
+                </div>
+            </div>
+            
+            <!-- 标签按钮测试 -->
+            <div class="test-section">
+                <h2>5. 标签按钮</h2>
+                <div class="button-demo">
+                    <button class="tab-btn">全部</button>
+                    <button class="tab-btn active">待付款</button>
+                    <button class="tab-btn">待发货</button>
+                    <button class="tab-btn">待收货</button>
+                    <button class="tab-btn">已完成</button>
+                </div>
+            </div>
+            
+            <!-- 店铺标签测试 -->
+            <div class="test-section">
+                <h2>6. 店铺标签按钮</h2>
+                <div class="button-demo">
+                    <button class="shop-tab">全部商品</button>
+                    <button class="shop-tab active">新品上市</button>
+                    <button class="shop-tab">热销商品</button>
+                </div>
+            </div>
+            
+            <!-- 订单按钮测试 -->
+            <div class="test-section">
+                <h2>7. 订单操作按钮</h2>
+                <div class="button-demo">
+                    <button class="btn btn-primary">确认收货</button>
+                    <button class="btn btn-secondary">查看物流</button>
+                    <button class="btn btn-secondary">再次购买</button>
+                    <button class="btn btn-secondary">评价</button>
+                </div>
+            </div>
+            
+            <!-- 商品操作按钮测试 -->
+            <div class="test-section">
+                <h2>8. 商品操作按钮</h2>
+                <div class="button-demo">
+                    <button class="btn btn-secondary">查看详情</button>
+                    <button class="btn btn-primary">加入购物车</button>
+                </div>
+            </div>
+            
+            <!-- 响应式测试提示 -->
+            <div class="test-section">
+                <h2>9. 响应式测试</h2>
+                <p style="text-align: center; color: #666;">请在不同屏幕尺寸下测试按钮的响应式表现</p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // 添加交互效果测试
+        document.querySelectorAll('.btn, .tab-btn, .shop-tab, .quantity-btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                if (this.classList.contains('tab-btn') || this.classList.contains('shop-tab')) {
+                    // 标签按钮切换
+                    document.querySelectorAll('.' + this.className.split(' ')[0]).forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

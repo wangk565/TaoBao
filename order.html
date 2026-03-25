@@ -6,6 +6,20 @@
     <title>我的订单 - 淘宝商城</title>
     <link rel="stylesheet" href="styles/main.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .delivery-timer {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #666;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+        
+        .delivery-timer i {
+            color: #ff9500;
+        }
+    </style>
 </head>
 <body>
     <header>
@@ -174,16 +188,24 @@
                 case '待发货':
                     return `
                         <button class="btn btn-secondary" onclick="remindDelivery(${order._id})">提醒发货</button>
+                        <div class="delivery-timer">
+                            <i class="fas fa-clock"></i>
+                            <span>系统将在1分钟后自动发货</span>
+                        </div>
                     `;
                 case '待收货':
                     return `
-                        <button class="btn btn-primary" onclick="confirmReceipt(${order._id})">确认收货</button>
+                        <button class="btn btn-primary confirm-receipt-btn" onclick="confirmReceipt(${order._id})">确认收货</button>
                         <button class="btn btn-secondary" onclick="viewLogistics(${order._id})">查看物流</button>
                     `;
                 case '已完成':
                     return `
                         <button class="btn btn-secondary" onclick="buyAgain(${order._id})">再次购买</button>
                         <button class="btn btn-secondary" onclick="reviewOrder(${order._id})">评价</button>
+                    `;
+                case '已取消':
+                    return `
+                        <button class="btn btn-secondary" onclick="buyAgain(${order._id})">再次购买</button>
                     `;
                 default:
                     return '';
@@ -202,7 +224,7 @@
         async function payOrder(orderId) {
             try {
                 const response = await api.updateOrderStatus(orderId, '待发货');
-                alert('付款成功！');
+                alert('付款成功！系统将在1分钟后自动发货');
                 loadOrders();
             } catch (error) {
                 console.error('付款失败:', error);

@@ -46,7 +46,7 @@ const orderSchema = new mongoose.Schema({
   status: {
     type: String,
     required: true,
-    enum: ['待付款', '已付款', '已发货', '已完成', '已取消'],
+    enum: ['待付款', '待发货', '待收货', '已完成', '已取消'],
     default: '待付款'
   },
   address: {
@@ -64,7 +64,13 @@ const orderSchema = new mongoose.Schema({
   updatedAt: {
     type: Date,
     default: Date.now
-  }
+  },
+  statusHistory: [{
+    status: { type: String, required: true },
+    timestamp: { type: Date, default: Date.now },
+    operator: { type: String, required: true },
+    note: { type: String }
+  }]
 });
 
 module.exports = mongoose.model('Order', orderSchema);

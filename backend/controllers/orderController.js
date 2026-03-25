@@ -84,7 +84,25 @@ const updateOrderStatus = async (req, res) => {
       return res.status(404).json({ message: '订单不存在' });
     }
     
-    const updatedOrder = storage.updateOrder(id, { status });
+    // 状态流转验证
+    const validStatusTransitions = {
+      '待付款': ['待发货', '已取消'],
+      '待发货': [], // 只能通过定时任务自动变为待收货
+      '待收货': ['已完成'],
+      '已完成': [],
+      '已取消': []
+    };
+    
+    if (!validStatusTransitions[order.status]?.includes(status)) {
+      return res.status(400).json({ 
+        message: `订单状态无法从 ${order.status} 变更为 ${status}` 
+      });
+    }
+    
+    const operator = req.user.username || 'user';
+    const note = `用户操作：${order.status} -> ${status}`;
+    
+    const updatedOrder = storage.updateOrder(id, { status }, operator, note);
     
     res.json({ message: '订单状态更新成功', order: updatedOrder });
   } catch (error) {

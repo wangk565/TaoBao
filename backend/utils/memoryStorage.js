@@ -8,8 +8,10 @@ class MemoryStorage {
         this.nextProductId = 6;
         this.nextCartId = 1;
         this.nextOrderId = 1;
+        this.pendingOrders = new Map(); // 待处理的定时任务
         
         this.initProducts();
+        this.startOrderScheduler();
     }
 
     initProducts() {
@@ -192,9 +194,21 @@ class MemoryStorage {
             orderNumber: Date.now().toString() + Math.floor(Math.random() * 1000),
             ...orderData,
             createdAt: new Date(),
-            updatedAt: new Date()
+            updatedAt: new Date(),
+            statusHistory: [{
+                status: orderData.status || '待付款',
+                timestamp: new Date(),
+                operator: 'system',
+                note: '订单创建'
+            }]
         };
         this.orders.push(order);
+        
+        // 如果订单创建时状态就是"待发货"，也需要启动定时任务
+        if (orderData.status === '待发货') {
+            this.scheduleOrderDelivery(order._id);
+        }
+        
         return order;
     }
 
@@ -210,13 +224,71 @@ class MemoryStorage {
         return this.orders.find(order => order._id == id);
     }
 
-    updateOrder(id, updates) {
+    updateOrder(id, updates, operator = 'system', note = '') {
         const index = this.orders.findIndex(order => order._id == id);
         if (index !== -1) {
-            this.orders[index] = { ...this.orders[index], ...updates, updatedAt: new Date() };
-            return this.orders[index];
+            const oldOrder = this.orders[index];
+            const newOrder = { ...oldOrder, ...updates, updatedAt: new Date() };
+            
+            // 如果状态发生变化，记录状态变更历史
+            if (updates.status && oldOrder.status !== updates.status) {
+                newOrder.statusHistory = [
+                    ...(oldOrder.statusHistory || []),
+                    {
+                        status: updates.status,
+                        timestamp: new Date(),
+                        operator,
+                        note: note || `${oldOrder.status} -> ${updates.status}`
+                    }
+                ];
+            }
+            
+            this.orders[index] = newOrder;
+            
+            // 如果订单状态变为"待发货"，启动定时任务
+            if (updates.status === '待发货') {
+                this.scheduleOrderDelivery(id);
+            }
+            
+            return newOrder;
         }
         return null;
+    }
+
+    // 启动订单调度器
+    startOrderScheduler() {
+        setInterval(() => {
+            this.processScheduledOrders();
+        }, 1000); // 每秒检查一次
+    }
+
+    // 调度订单发货（1分钟后自动发货）
+    scheduleOrderDelivery(orderId) {
+        const deliveryTime = Date.now() + 60000; // 1分钟后
+        this.pendingOrders.set(orderId, deliveryTime);
+        console.log(`订单 ${orderId} 将在1分钟后自动发货`);
+    }
+
+    // 处理定时订单
+    processScheduledOrders() {
+        const now = Date.now();
+        
+        for (const [orderId, deliveryTime] of this.pendingOrders.entries()) {
+            if (now >= deliveryTime) {
+                const order = this.findOrderById(orderId);
+                if (order && order.status === '待发货') {
+                    this.updateOrder(orderId, { status: '待收货' }, 'system', '定时自动发货');
+                    console.log(`订单 ${orderId} 已自动发货`);
+                }
+                this.pendingOrders.delete(orderId);
+            }
+        }
+    }
+
+    // 获取订单状态历史
+    getOrderStatusHistory(orderId) {
+        const order = this.findOrderById(orderId);
+        return order ? order.statusHistory || [] : [];
     }
 }
 

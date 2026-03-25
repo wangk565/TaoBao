@@ -70,6 +70,22 @@ body {
     height: 30px;
     border-radius: 50%;
     cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.search-btn:hover {
+    background: #ff6633;
+    transform: translateY(-50%) scale(1.05);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.search-btn:active {
+    transform: translateY(-50%) scale(0.95);
 }
 
 .user-actions {
@@ -291,14 +307,24 @@ body {
     gap: 10px;
 }
 
+/* 统一按钮样式 */
 .btn {
-    flex: 1;
-    padding: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
     border: none;
-    border-radius: 4px;
+    border-radius: 6px;
     cursor: pointer;
+    font-family: 'Microsoft YaHei', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
     font-size: 14px;
-    transition: all 0.3s;
+    font-weight: 500;
+    text-align: center;
+    white-space: nowrap;
+    letter-spacing: 0.3px;
+    transition: all 0.3s ease;
+    min-width: 80px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
 .btn-primary {
@@ -309,10 +335,32 @@ body {
 .btn-secondary {
     background: #f5f5f5;
     color: #333;
+    border: 1px solid #ddd;
 }
 
 .btn:hover {
-    opacity: 0.9;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.btn-primary:hover {
+    background: #ff6633;
+}
+
+.btn-secondary:hover {
+    background: #eee;
+}
+
+.btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
 }
 
 /* Footer */
@@ -407,19 +455,31 @@ footer {
 
 .btn-full {
     width: 100%;
-    padding: 12px;
+    padding: 12px 20px;
     background: #ff4400;
     color: white;
     border: none;
-    border-radius: 4px;
+    border-radius: 6px;
+    font-family: 'Microsoft YaHei', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
     font-size: 16px;
     font-weight: 500;
     cursor: pointer;
-    transition: background-color 0.3s;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
 .btn-full:hover {
-    background: #e63e00;
+    background: #ff6633;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.btn-full:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
 .auth-link {
@@ -495,7 +555,26 @@ footer {
     border: 1px solid #ddd;
     background: white;
     cursor: pointer;
-    border-radius: 4px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.quantity-btn:hover {
+    background: #f5f5f5;
+    border-color: #ff4400;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+
+.quantity-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
 }
 
 .cart-total {
@@ -707,17 +786,37 @@ footer {
 
 .tab-btn {
     padding: 8px 20px;
-    border: none;
+    border: 1px solid #ddd;
     background: white;
     cursor: pointer;
+    font-family: 'Microsoft YaHei', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
     font-size: 14px;
+    font-weight: 500;
     color: #666;
-    border-radius: 4px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.tab-btn:hover {
+    border-color: #ff4400;
+    color: #ff4400;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
 }
 
 .tab-btn.active {
     background: #ff4400;
     color: white;
+    border-color: #ff4400;
+    box-shadow: 0 2px 4px rgba(255, 68, 0, 0.3);
+}
+
+.tab-btn:active {
+    transform: translateY(0);
 }
 
 .orders-container {
@@ -920,18 +1019,38 @@ footer {
 
 .shop-tab {
     padding: 8px 20px;
-    border: none;
+    border: 1px solid #ddd;
     background: white;
     cursor: pointer;
+    font-family: 'Microsoft YaHei', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
     font-size: 14px;
+    font-weight: 500;
     color: #666;
-    border-radius: 4px;
+    border-radius: 6px;
     margin-right: 10px;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.shop-tab:hover {
+    border-color: #ff4400;
+    color: #ff4400;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
 }
 
 .shop-tab.active {
     background: #ff4400;
     color: white;
+    border-color: #ff4400;
+    box-shadow: 0 2px 4px rgba(255, 68, 0, 0.3);
+}
+
+.shop-tab:active {
+    transform: translateY(0);
 }
 
 .shop-products {
